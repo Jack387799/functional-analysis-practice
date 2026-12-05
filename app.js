@@ -381,7 +381,11 @@ document.querySelectorAll('[data-rating]').forEach((button) => {
   button.addEventListener('click', () => {
     const id = history[cursor];
     if (!id) return;
-    progress[id] = { rating: button.dataset.rating, updatedAt: new Date().toISOString() };
+    if (progress[id]?.rating === button.dataset.rating) {
+      delete progress[id];
+    } else {
+      progress[id] = { rating: button.dataset.rating, updatedAt: new Date().toISOString() };
+    }
     saveProgress();
     updateStats();
   });
