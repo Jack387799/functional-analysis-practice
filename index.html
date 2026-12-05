@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="泛函分析随机练习，按章节抽题、查看解析并记录复习进度。">
+<title>泛函练习室</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+window.MathJax = {
+  tex: { macros: { innerp: ['\\langle #1,#2\\rangle',2], Rea: '\\operatorname{Re}', diag: '\\operatorname{diag}', ceil: ['\\lceil #1\\rceil',1] } },
+  svg: { fontCache: 'local' },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => window.dispatchEvent(new Event('math-ready'))); } }
+};
+</script>
+<script async id="math-engine" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#question">跳到题目</a>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="./" aria-label="泛函练习室首页"><span class="brand-mark">ƒ</span><span>泛函练习室<small>FUNCTIONAL ANALYSIS</small></span></a>
+  <div class="sidebar-label">练习范围</div>
+  <nav id="chapters" aria-label="章节筛选"></nav>
+  <div class="sidebar-bottom">
+    <div class="progress-head"><span>已掌握</span><span id="mastered-count">0 / 56</span></div>
+    <div class="progress-track"><div id="mastered-bar"></div></div>
+    <p class="storage-note">记录保存在当前浏览器</p>
+    <div class="backup-actions"><button id="export-progress">导出记录</button><button id="import-progress">导入记录</button></div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <a class="source-link" href="https://y-d-1.github.io/exams/practice/" target="_blank" rel="noopener">题目来源 · 鱼栋一 / Y-D-1</a>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><span class="breadcrumb">自习室 <span>/</span> 随机练习</span><span id="round-indicator">正在加载题库</span></header>
+  <section class="intro"><div><p class="eyebrow">泛函分析 · 随机题库</p><h1>从一道题，开始今天的练习。</h1><p class="intro-copy">按章节与知识点抽题，查看解析，记录掌握程度。</p></div><div class="intro-symbol" aria-hidden="true">∥x∥</div></section>
+  <section class="workspace">
+    <div class="workspace-top"><div><span class="section-kicker">今日练习</span><h2 id="scope-title">全部题目</h2></div><div class="filters"><label class="sr-only" for="mode">练习模式</label><select id="mode"><option value="random">随机练习</option><option value="ordered">按题号练习</option><option value="review">薄弱题复习</option></select><label class="sr-only" for="topic">知识点筛选</label><select id="topic"><option value="all">全部知识点</option></select></div></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="math-notice" class="notice" role="status" hidden></div>
+    <article id="question" class="question-card" tabindex="-1">
+      <div class="card-meta"><div><span class="question-tag" id="chapter-tag">题库加载中</span><span class="question-id" id="question-id"></span></div><span id="question-state" class="state-tag"></span></div>
+      <h3 id="question-title">准备好开始了吗？</h3>
+      <div class="math-content" id="question-body"><p>正在读取题目与解析…</p></div>
+      <div id="empty-actions" hidden><button id="show-all" class="button secondary">查看全部题目</button><button id="retry-load" class="button secondary" hidden>重新加载</button></div>
+      <div class="question-footer"><span id="topic-label"></span><button id="solution-toggle" class="button secondary" aria-expanded="false" aria-controls="solution-panel" disabled>查看解析</button></div>
+    </article>
+    <section id="solution-panel" class="solution-card" hidden aria-label="参考解析">
+      <div class="solution-heading"><span class="solution-icon">解</span><div><h3>参考解析</h3><p>对照关键步骤，找出思路卡住的位置。</p></div></div>
+      <div id="solution-body" class="math-content"></div>
+      <p class="source-note">解析沿用原题库内容，尚未逐题校订。</p>
+    </section>
+    <div id="practice-controls" class="practice-controls">
+      <div class="rating"><span>这道题，你掌握了吗？</span><div class="rating-buttons" role="group" aria-label="标记掌握程度"><button data-rating="struggling" aria-pressed="false">不会</button><button data-rating="learning" aria-pressed="false">不熟</button><button data-rating="mastered" aria-pressed="false">掌握</button></div></div>
+      <div class="navigation"><button id="previous" class="button quiet" disabled>上一题</button><button id="next" class="button primary" disabled>下一题 <span aria-hidden="true">↻</span></button></div>
+    </div>
+    <footer class="workspace-footer"><span id="session-progress">本轮 0 / 0</span><span>先想一想，再看答案。</span></footer>
+  </section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
